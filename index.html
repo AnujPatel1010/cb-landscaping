@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="C B Landscaping — Newtown's trusted landscaping professionals. Serving Newtown, PA and surrounding Bucks County. Lawn care, landscape design, irrigation, and more." />
+  <title>C B Landscaping | Newtown, PA</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== CSS RESET & BASE ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --green-dark:    #1a3d1c;
+      --green-primary: #2c5f2e;
+      --green-mid:     #3a7a3d;
+      --green-light:   #4a9b4e;
+      --green-pale:    #e8f5e9;
+      --white:         #ffffff;
+      --gray-100:      #f4f6f3;
+      --gray-200:      #e8ebe5;
+      --gray-400:      #9aab96;
+      --gray-600:      #5a6b56;
+      --gray-800:      #2e3d2a;
+      --text-dark:     #1a2318;
+      --text-body:     #3d4f39;
+      --shadow-sm:     0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md:     0 4px 20px rgba(0,0,0,0.12);
+      --shadow-lg:     0 8px 40px rgba(0,0,0,0.16);
+      --radius-sm:     8px;
+      --radius-md:     14px;
+      --radius-lg:     20px;
+      --transition:    all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text-body);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== UTILITY ===== */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      background: var(--green-pale);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.6rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--gray-600);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 100px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--green-primary);
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(44, 95, 46, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(44, 95, 46, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.7);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* ===== NAVIGATION ===== */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 24px;
+      transition: var(--transition);
+      background: transparent;
+    }
+
+    #navbar.scrolled {
+      background: rgba(26, 61, 28, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-logo-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo-tag {
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.88);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--green-light);
+      transform: scaleX(0);
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta {
+      background: var(--green-light);
+      color: var(--white) !important;
+      padding: 9px 20px;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      transition: var(--transition) !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--white) !important;
+      color: var(--green-dark) !important;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      border: none;
+      background: none;
+      z-index: 1100;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--green-dark);
+      z-index: 1050;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-menu a {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      transition: var(--transition);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--green-light);
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1920&q=85');
+      background-size: cover;
+      background-position: center 40%;
+      transform: scale(1.05);
+      transition: transform 8s ease-out;
+    }
+
+    .hero-bg.loaded {
+      transform: scale(1);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(18, 38, 18, 0.78) 0%,
+        rgba(26, 61, 28, 0.60) 50%,
+        rgba(18, 38, 18, 0.55) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(8px);
+      color: rgba(255,255,255,0.9);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge::before {
+      content: '●';
+      color: #4ade80;
+      font-size: 0.6rem;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .hero-title span {
+      color: #86efac;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 40px;
+      font-weight: 400;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+
+    .hero-scroll svg {
+      opacity: 0.7;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ===== SERVICES ===== */
+    #services {
+      padding: 100px 0;
+      background: var(--white);
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .services-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 32px 26px;
+      transition: var(--transition);
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-primary), var(--green-light));
+      transform: scaleX(0);
+      transition: var(--transition);
+      transform-origin: left;
+    }
+
+    .service-card:hover {
+      border-color: var(--green-light);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--green-pale);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .service-icon svg {
+      width: 28px;
+      height: 28px;
+      color: var(--green-primary);
+      transition: var(--transition);
+    }
+
+    .service-card:hover .service-icon {
+      background: var(--green-primary);
+    }
+
+    .service-card:hover .service-icon svg {
+      color: var(--white);
+    }
+
+    .service-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .service-desc {
+      font-size: 0.88rem;
+      color: var(--gray-600);
+      line-height: 1.65;
+    }
+
+    /* ===== ABOUT ===== */
+    #about {
+      padding: 100px 0;
+      background: var(--gray-100);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4/3;
+    }
+
+    .about-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .about-image-wrap:hover img {
+      transform: scale(1.04);
+    }
+
+    .about-image-badge {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: var(--green-primary);
+      color: var(--white);
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+    }
+
+    .about-text .section-subtitle {
+      margin-bottom: 36px;
+      max-width: 100%;
+    }
+
+    .about-paragraph {
+      font-size: 0.98rem;
+      color: var(--text-body);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      text-align: center;
+      border: 1.5px solid var(--gray-200);
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      border-color: var(--green-primary);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+
+    .stat-icon {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--green-primary);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--gray-600);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* ===== GALLERY ===== */
+    #gallery {
+      padding: 100px 0;
+      background: var(--white);
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .gallery-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 16px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,61,28,0.5) 0%, transparent 50%);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    .gallery-item:nth-child(1) { grid-column: span 8; min-height: 320px; }
+    .gallery-item:nth-child(2) { grid-column: span 4; min-height: 320px; }
+    .gallery-item:nth-child(3) { grid-column: span 4; min-height: 280px; }
+    .gallery-item:nth-child(4) { grid-column: span 4; min-height: 280px; }
+    .gallery-item:nth-child(5) { grid-column: span 4; min-height: 280px; }
+    .gallery-item:nth-child(6) { grid-column: span 6; min-height: 260px; }
+    .gallery-item:nth-child(7) { grid-column: span 6; min-height: 260px; }
+
+    /* ===== CONTACT ===== */
+    #contact {
+      padding: 100px 0;
+      background: var(--gray-100);
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .contact-info .section-subtitle {
+      margin-bottom: 40px;
+      max-width: 100%;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--green-pale);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .contact-item:hover .contact-icon {
+      background: var(--green-primary);
+    }
+
+    .contact-item-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gray-400);
+      margin-bottom: 3px;
+    }
+
+    .contact-item-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 44px 40px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-subtitle {
+      font-size: 0.88rem;
+      color: var(--gray-600);
+      margin-bottom: 30px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gray-800);
+      letter-spacing: 0.02em;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.93rem;
+      color: var(--text-dark);
+      background: var(--gray-100);
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      width: 100%;
+      transition: var(--transition);
+      outline: none;
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--green-primary);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(44, 95, 46, 0.1);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--gray-400);
+    }
+
+    .form-group textarea {
+      height: 120px;
+      line-height: 1.6;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      background: var(--green-primary);
+      color: var(--white);
+      border: none;
+      border-radius: 100px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 16px rgba(44, 95, 46, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(44, 95, 46, 0.4);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--gray-400);
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .review-link {
+      margin-top: 28px;
+      padding: 18px 20px;
+      background: linear-gradient(135deg, var(--green-pale), #d1fae5);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1.5px solid rgba(44, 95, 46, 0.15);
+    }
+
+    .review-star {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .review-link p {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+
+    .review-link a {
+      color: var(--green-primary);
+      font-weight: 700;
+      text-decoration: underline;
+      transition: var(--transition);
+    }
+
+    .review-link a:hover {
+      color: var(--green-dark);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--green-dark);
+      padding: 64px 0 0;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-brand-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .footer-brand-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.6);
+      max-width: 280px;
+      margin-bottom: 20px;
+    }
+
+    .footer-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.08);
+      padding: 10px 18px;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--white);
+      transition: var(--transition);
+    }
+
+    .footer-phone:hover {
+      background: var(--green-primary);
+    }
+
+    .footer-col-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+      padding-left: 4px;
+    }
+
+    .footer-area {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.9;
+    }
+
+    .footer-bottom {
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .footer-bottom a {
+      color: rgba(255,255,255,0.5);
+      transition: var(--transition);
+    }
+
+    .footer-bottom a:hover {
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* ===== SCROLL REVEAL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-inner {
+        gap: 50px;
+      }
+
+      .contact-inner {
+        gap: 50px;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .footer-brand {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-menu {
+        display: flex;
+      }
+
+      #hero {
+        min-height: 100svh;
+      }
+
+      .hero-title {
+        font-size: clamp(2.2rem, 8vw, 3.5rem);
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .hero-buttons .btn {
+        width: fit-content;
+      }
+
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .about-image-wrap {
+        aspect-ratio: 16/9;
+      }
+
+      .about-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .gallery-item {
+        grid-column: span 1 !important;
+        min-height: 180px !important;
+      }
+
+      .gallery-item:nth-child(1) {
+        grid-column: span 2 !important;
+        min-height: 220px !important;
+      }
+
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .contact-form-wrap {
+        padding: 32px 24px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .footer-brand {
+        grid-column: span 1;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .stat-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        text-align: left;
+        padding: 18px 20px;
+      }
+
+      .stat-icon {
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+
+      .section-title {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="C B Landscaping home">
+        <span class="nav-logo-name">C B Landscaping</span>
+        <span class="nav-logo-tag">Newtown, PA</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Open mobile menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
+    <a href="#services" class="mobile-nav-link">Services</a>
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#gallery" class="mobile-nav-link">Gallery</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+    <a href="#contact" class="btn btn-primary mobile-nav-link">Get a Free Quote</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero" aria-label="Hero section">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Now Accepting New Clients — Newtown, PA</div>
+      <h1 class="hero-title">C B<br><span>Landscaping</span></h1>
+      <p class="hero-tagline">Newtown's Trusted Landscaping Professionals — transforming outdoor spaces across Bucks County with precision and care.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M8 12h8M12 8l4 4-4 4"/></svg>
+          Get a Free Quote
+        </a>
+        <a href="#services" class="btn btn-outline">View Our Services</a>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services" aria-label="Services">
+    <div class="container">
+      <div class="services-header reveal">
+        <span class="section-label">What We Do</span>
+        <h2 class="section-title">Comprehensive Landscaping Services</h2>
+        <p class="section-subtitle">From routine lawn care to full landscape transformations — we handle every detail so you don't have to.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">
+            <!-- Lawn mower: body, handle, wheels, ground, grass tufts -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="1" y="8" width="14" height="6" rx="1.5"/>
+              <path d="M15 10.5 L19.5 3.5"/>
+              <circle cx="4" cy="17.5" r="2.5"/>
+              <circle cx="12" cy="17.5" r="2.5"/>
+              <line x1="0" y1="22" x2="24" y2="22"/>
+              <path d="M18.5 22 L18.5 19 M21.5 22 L21.5 18"/>
+            </svg>
+          </div>
+          <h3 class="service-name">Lawn Care &amp; Maintenance</h3>
+          <p class="service-desc">Weekly and bi-weekly mowing, edging, and seasonal treatments to keep your lawn lush and perfectly manicured year-round.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">
+            <!-- Blueprint grid with pencil overlay -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="14" height="18" rx="1.5"/>
+              <line x1="2" y1="8" x2="16" y2="8"/>
+              <line x1="2" y1="14" x2="16" y2="14"/>
+              <line x1="7" y1="2" x2="7" y2="20"/>
+              <line x1="12" y1="2" x2="12" y2="20"/>
+              <path d="M18 7 L22 11 L13 20 L9 20 L9 16 Z"/>
+              <line x1="18" y1="7" x2="22" y2="11"/>
+            </svg>
+          </div>
+          <h3 class="service-name">Landscape Design</h3>
+          <p class="service-desc">Custom outdoor design plans tailored to your property's layout, your lifestyle, and your aesthetic vision.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon">
+            <!-- Shovel with T-grip + seedling with two leaves -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="16" y1="2" x2="12.5" y2="13"/>
+              <line x1="13.5" y1="2" x2="18.5" y2="2"/>
+              <path d="M9.5 13 Q9 18.5 12.5 19 Q16 18.5 15.5 13"/>
+              <line x1="5" y1="23" x2="5" y2="14"/>
+              <path d="M5 17 Q8.5 12.5 11.5 15"/>
+              <path d="M5 20.5 Q1.5 16.5 0 18.5"/>
+            </svg>
+          </div>
+          <h3 class="service-name">Landscape Installation</h3>
+          <p class="service-desc">Expert planting of trees, shrubs, perennials, and ground cover to bring your landscape design to life.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-icon">
+            <!-- Flower pot with sunflower-style bloom (8 petal rays + center) -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 15 L9 22 L15 22 L17 15 Z"/>
+              <line x1="5.5" y1="15" x2="18.5" y2="15"/>
+              <line x1="12" y1="15" x2="12" y2="11"/>
+              <circle cx="12" cy="8.5" r="2"/>
+              <line x1="12" y1="4.5" x2="12" y2="6.5"/>
+              <line x1="7.5" y1="8.5" x2="9.5" y2="8.5"/>
+              <line x1="14.5" y1="8.5" x2="16.5" y2="8.5"/>
+              <line x1="12" y1="10.5" x2="12" y2="12.5"/>
+              <line x1="9.1" y1="5.6" x2="10.5" y2="7"/>
+              <line x1="13.5" y1="10" x2="14.9" y2="11.4"/>
+              <line x1="14.9" y1="5.6" x2="13.5" y2="7"/>
+              <line x1="10.5" y1="10" x2="9.1" y2="11.4"/>
+            </svg>
+          </div>
+          <h3 class="service-name">Garden Decorating</h3>
+          <p class="service-desc">Seasonal color plantings, container gardens, mulching, and decorative features that add charm to any yard.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">
+            <!-- Sprinkler pipe + head + three water arcs + drops -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="23" x2="12" y2="16"/>
+              <path d="M8.5 16 Q9 13 12 13 Q15 13 15.5 16 Z"/>
+              <path d="M12 13 Q7 8 3 11"/>
+              <path d="M12 13 Q12.5 7 14 5"/>
+              <path d="M12 13 Q17 8 21 11"/>
+              <circle cx="3" cy="11" r="1.3" fill="currentColor" stroke="none"/>
+              <circle cx="14" cy="5" r="1.3" fill="currentColor" stroke="none"/>
+              <circle cx="21" cy="11" r="1.3" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <h3 class="service-name">Irrigation Services</h3>
+          <p class="service-desc">Smart sprinkler system installation, repairs, and seasonal winterizations to protect your landscape investment.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">
+            <!-- Pool rectangle with wave lines + small palm tree at top corner -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="8" width="20" height="14" rx="4"/>
+              <path d="M5.5 14 Q8 12 10.5 14 Q13 16 15.5 14 Q18 12 20.5 14"/>
+              <path d="M5.5 18.5 Q8 16.5 10.5 18.5 Q13 20.5 15.5 18.5 Q18 16.5 20.5 18.5"/>
+              <line x1="19" y1="8" x2="19" y2="3.5"/>
+              <path d="M19 5.5 Q16 4.5 15.5 7"/>
+              <path d="M19 3.5 Q23 3 22.5 6.5"/>
+            </svg>
+          </div>
+          <h3 class="service-name">Pool Landscaping</h3>
+          <p class="service-desc">Stunning poolside environments with privacy plantings, hardscaping, and lush surrounds that complement your outdoor retreat.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon">
+            <!-- Round-canopy tree with trunk and ground line -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="10" r="7.5"/>
+              <path d="M10 22 L10 18 Q10 17 12 17 Q14 17 14 18 L14 22"/>
+              <line x1="7.5" y1="22" x2="16.5" y2="22"/>
+              <line x1="12" y1="17" x2="12" y2="14"/>
+            </svg>
+          </div>
+          <h3 class="service-name">Tree Landscaping</h3>
+          <p class="service-desc">Tree planting, trimming, and shaping services that enhance curb appeal and maintain the health of your mature trees.</p>
+        </div>
+
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-icon">
+            <!-- Rake: long handle + head bar + four teeth -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="20.5" y1="3" x2="5.5" y2="22"/>
+              <path d="M6 8.5 L16.5 5"/>
+              <line x1="7.5" y1="8" x2="6.5" y2="12"/>
+              <line x1="10.2" y1="7.1" x2="9.2" y2="11.1"/>
+              <line x1="12.8" y1="6.3" x2="11.8" y2="10.3"/>
+              <line x1="15.5" y1="5.4" x2="14.5" y2="9.4"/>
+            </svg>
+          </div>
+          <h3 class="service-name">Groundskeeping</h3>
+          <p class="service-desc">Full-property maintenance programs for HOAs, commercial spaces, and estates requiring consistent professional upkeep.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" aria-label="About C B Landscaping">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-image-wrap reveal">
+          <img
+            src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=85"
+            alt="Beautiful professionally landscaped garden by C B Landscaping"
+            loading="lazy"
+          />
+          <div class="about-image-badge">📍 Serving Bucks County Since Day One</div>
+        </div>
+
+        <div class="about-text reveal reveal-delay-2">
+          <span class="section-label">Our Story</span>
+          <h2 class="section-title">Rooted in Newtown, Grown on Trust</h2>
+
+          <p class="about-paragraph">
+            C B Landscaping is a trusted local landscaping company proudly serving Newtown, PA and the surrounding Bucks County area. Owner-operated by Paul, we've built a reputation for showing up on time, doing the job right, and treating every property as if it were our own.
+          </p>
+          <p class="about-paragraph">
+            Whether you need weekly lawn maintenance or a complete landscape overhaul, Paul and the C B Landscaping team bring the same commitment to quality, fair pricing, and honest communication to every project — big or small.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat-card">
+              <div class="stat-icon">⭐</div>
+              <div class="stat-value">5.0 Star<br>Rated</div>
+              <div class="stat-label">Consistent excellence</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">📍</div>
+              <div class="stat-value">Serving<br>Bucks County</div>
+              <div class="stat-label">Newtown &amp; surrounding areas</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">🏠</div>
+              <div class="stat-value">Locally<br>Owned</div>
+              <div class="stat-label">&amp; Operated by Paul</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery" aria-label="Project gallery">
+    <div class="container">
+      <div class="gallery-header reveal">
+        <span class="section-label">Our Work</span>
+        <h2 class="section-title">Landscapes We're Proud Of</h2>
+        <p class="section-subtitle">Every yard tells a story. Here's a look at the outdoor spaces we've transformed across Bucks County.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal" data-src="https://images.unsplash.com/photo-1594498653385-d5172c532c00?auto=format&fit=crop&w=1600&q=90">
+          <img
+            src="https://images.unsplash.com/photo-1594498653385-d5172c532c00?auto=format&fit=crop&w=1000&q=80"
+            alt="Beautifully maintained backyard garden"
+            loading="lazy"
+          />
+        </div>
+        <div class="gallery-item reveal reveal-delay-1" data-src="https://images.unsplash.com/photo-1596481768453-8befafc2d7ae?auto=format&fit=crop&w=1200&q=90">
+          <img
+            src="https://images.unsplash.com/photo-1596481768453-8befafc2d7ae?auto=format&fit=crop&w=700&q=80"
+            alt="Professionally landscaped residential backyard"
+            loading="lazy"
+          />
+        </div>
+        <div class="gallery-item reveal reveal-delay-2" data-src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=90">
+          <img
+            src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=700&q=80"
+            alt="Beautiful garden landscape design"
+            loading="lazy"
+          />
+        </div>
+        <div class="gallery-item reveal reveal-delay-3" data-src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=1200&q=90">
+          <img
+            src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=700&q=80"
+            alt="Lush landscaped backyard"
+            loading="lazy"
+          />
+        </div>
+        <div class="gallery-item reveal reveal-delay-4" data-src="https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&w=1200&q=90">
+          <img
+            src="https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&w=700&q=80"
+            alt="Irrigation system in a green yard"
+            loading="lazy"
+          />
+        </div>
+        <div class="gallery-item reveal reveal-delay-1" data-src="https://images.unsplash.com/photo-1646677642132-fd5538f3ecb4?auto=format&fit=crop&w=1200&q=90">
+          <img
+            src="https://images.unsplash.com/photo-1646677642132-fd5538f3ecb4?auto=format&fit=crop&w=700&q=80"
+            alt="Lawn care and landscaping work"
+            loading="lazy"
+          />
+        </div>
+        <div class="gallery-item reveal reveal-delay-2" data-src="https://images.unsplash.com/photo-1605117882932-f9e32b03fea9?auto=format&fit=crop&w=1200&q=90">
+          <img
+            src="https://images.unsplash.com/photo-1605117882932-f9e32b03fea9?auto=format&fit=crop&w=700&q=80"
+            alt="Manicured lawn and landscape maintenance"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close image viewer">✕</button>
+    <img src="" alt="Gallery image enlarged" id="lightbox-img" />
+  </div>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" aria-label="Contact and quote form">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-info reveal">
+          <span class="section-label">Get In Touch</span>
+          <h2 class="section-title">Request Your Free Quote</h2>
+          <p class="section-subtitle">
+            Ready to transform your outdoor space? Fill out the form and Paul will be in touch promptly to discuss your project and provide a no-obligation estimate.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div>
+                <div class="contact-item-label">Call or Text</div>
+                <a href="tel:2159681744" class="contact-item-value">(215) 968-1744</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div>
+                <div class="contact-item-label">Service Area</div>
+                <div class="contact-item-value">Newtown, PA &amp; Bucks County</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">🕐</div>
+              <div>
+                <div class="contact-item-label">Response Time</div>
+                <div class="contact-item-value">Usually within 24 hours</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">💰</div>
+              <div>
+                <div class="contact-item-label">Estimates</div>
+                <div class="contact-item-value">Always Free, No Obligation</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal reveal-delay-2">
+          <h3 class="form-title">Tell Us About Your Project</h3>
+          <p class="form-subtitle">We'll get back to you with a personalized quote.</p>
+
+          <!--
+            Replace YOURFORMID with your actual Formspree form ID after
+            creating a free account at formspree.io.
+            Example: https://formspree.io/f/xpznkdqr
+          -->
+          <form action="https://formspree.io/f/YOURFORMID" method="POST" id="quote-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name">First Name <span aria-hidden="true" style="color:#e53e3e">*</span></label>
+                <input
+                  type="text"
+                  id="first-name"
+                  name="first_name"
+                  placeholder="John"
+                  required
+                  autocomplete="given-name"
+                />
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last Name <span aria-hidden="true" style="color:#e53e3e">*</span></label>
+                <input
+                  type="text"
+                  id="last-name"
+                  name="last_name"
+                  placeholder="Smith"
+                  required
+                  autocomplete="family-name"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number <span aria-hidden="true" style="color:#e53e3e">*</span></label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="(215) 555-0100"
+                  required
+                  autocomplete="tel"
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address <span aria-hidden="true" style="color:#e53e3e">*</span></label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="john@email.com"
+                  required
+                  autocomplete="email"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="project">Project Description <span aria-hidden="true" style="color:#e53e3e">*</span></label>
+              <textarea
+                id="project"
+                name="project_description"
+                placeholder="Describe your project — lawn care, new landscaping, irrigation, etc. The more detail, the better!"
+                required
+                rows="5"
+              ></textarea>
+            </div>
+
+            <!-- Honeypot field for spam prevention -->
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+            <button type="submit" class="btn-submit" id="submit-btn">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+              Send My Request
+            </button>
+
+            <p class="form-note">Your info is never shared. We'll respond within 24 hours.</p>
+          </form>
+
+          <!--
+            Replace the # href below with your actual Google Business review link.
+            Example: https://g.page/r/YOURGOOGLEBUSINESSID/review
+          -->
+          <div class="review-link">
+            <span class="review-star">⭐</span>
+            <p>Happy with our work? <a href="#" target="_blank" rel="noopener noreferrer">Leave us a review on Google</a> — it means the world to us and helps other Bucks County homeowners find us.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-brand-name">C B Landscaping</div>
+          <p class="footer-brand-desc">Newtown's trusted landscaping professionals. Owner-operated by Paul, serving residential and commercial clients throughout Bucks County, PA.</p>
+          <a href="tel:2159681744" class="footer-phone">
+            📞 (215) 968-1744
+          </a>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Our Services</div>
+          <ul class="footer-links">
+            <li><a href="#services">Lawn Care &amp; Maintenance</a></li>
+            <li><a href="#services">Landscape Design</a></li>
+            <li><a href="#services">Landscape Installation</a></li>
+            <li><a href="#services">Garden Decorating</a></li>
+            <li><a href="#services">Irrigation Services</a></li>
+            <li><a href="#services">Pool Landscaping</a></li>
+            <li><a href="#services">Tree Landscaping</a></li>
+            <li><a href="#services">Groundskeeping</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Service Area</div>
+          <div class="footer-area">
+            Newtown, PA<br>
+            Yardley, PA<br>
+            Langhorne, PA<br>
+            Doylestown, PA<br>
+            Warminster, PA<br>
+            Bucks County &amp; surrounding areas
+          </div>
+          <div style="margin-top: 24px;">
+            <div class="footer-col-title">Quick Links</div>
+            <ul class="footer-links">
+              <li><a href="#services">Services</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#gallery">Gallery</a></li>
+              <li><a href="#contact">Get a Free Quote</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> C B Landscaping — Newtown, PA. All rights reserved.</span>
+        <span>Serving Bucks County with pride.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== YEAR =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== NAVBAR SCROLL =====
+    const navbar = document.getElementById('navbar');
+    const scrollThreshold = 80;
+
+    function updateNavbar() {
+      if (window.scrollY > scrollThreshold) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }
+
+    window.addEventListener('scroll', updateNavbar, { passive: true });
+    updateNavbar();
+
+    // ===== HAMBURGER MENU =====
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = mobileMenu.querySelectorAll('.mobile-nav-link');
+
+    function toggleMenu(open) {
+      hamburger.classList.toggle('open', open);
+      mobileMenu.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.contains('open');
+      toggleMenu(!isOpen);
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => toggleMenu(false));
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        toggleMenu(false);
+      }
+    });
+
+    // ===== HERO BACKGROUND =====
+    const heroBg = document.getElementById('hero-bg');
+    const heroImg = new Image();
+    heroImg.onload = () => heroBg.classList.add('loaded');
+    heroImg.src = 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1920&q=85';
+    heroBg.style.backgroundImage = `url('${heroImg.src}')`;
+
+    // ===== SCROLL REVEAL =====
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ===== GALLERY LIGHTBOX =====
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const src = item.getAttribute('data-src') || item.querySelector('img').src;
+        const alt = item.querySelector('img').alt;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+
+      item.setAttribute('role', 'button');
+      item.setAttribute('tabindex', '0');
+      item.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          item.click();
+        }
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      lightboxImg.src = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
+
+    // ===== FORM SUBMISSION =====
+    const form = document.getElementById('quote-form');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', function(e) {
+      // Basic client-side validation
+      const required = form.querySelectorAll('[required]');
+      let valid = true;
+
+      required.forEach(field => {
+        field.style.borderColor = '';
+        if (!field.value.trim()) {
+          field.style.borderColor = '#e53e3e';
+          field.style.boxShadow = '0 0 0 3px rgba(229, 62, 62, 0.15)';
+          valid = false;
+        }
+      });
+
+      if (!valid) {
+        e.preventDefault();
+        const firstInvalid = form.querySelector('[required]:not([value]):not([value=""])');
+        form.querySelector('[style*="e53e3e"]')?.focus();
+        return;
+      }
+
+      // Button loading state
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="animation: spin 1s linear infinite;">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+        </svg>
+        Sending...
+      `;
+    });
+
+    // Re-enable on input after validation error
+    form.querySelectorAll('input, textarea').forEach(field => {
+      field.addEventListener('input', function() {
+        this.style.borderColor = '';
+        this.style.boxShadow = '';
+      });
+    });
+
+    // ===== SMOOTH SCROLL POLYFILL FOR OLDER BROWSERS =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+
+    // ===== CSS SPIN KEYFRAME (for submit button) =====
+    const style = document.createElement('style');
+    style.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
+    document.head.appendChild(style);
+  </script>
+
+</body>
+</html>
